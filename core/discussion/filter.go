@@ -27,19 +27,15 @@ func (f *Filter) Validate() error {
 
 // AssignDefault will populate default value to filter
 func (f *Filter) AssignDefault() {
-	if len(strings.TrimSpace(f.Type)) == 0 {
-		f.Type = "all"
+	defaults := map[*string]string{
+		&f.Type:          "all",
+		&f.State:         StateOpen.String(),
+		&f.SortBy:        "created_at",
+		&f.SortDirection: "desc",
 	}
-
-	if len(strings.TrimSpace(f.State)) == 0 {
-		f.State = StateOpen.String()
-	}
-
-	if len(strings.TrimSpace(f.SortBy)) == 0 {
-		f.SortBy = "created_at"
-	}
-
-	if len(strings.TrimSpace(f.SortDirection)) == 0 {
-		f.SortDirection = "desc"
+	for field, val := range defaults {
+		if len(strings.TrimSpace(*field)) == 0 {
+			*field = val
+		}
 	}
 }
